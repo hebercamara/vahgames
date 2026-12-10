@@ -1,7 +1,6 @@
 /* src/index.css */
-/* A fonte precisa vir antes das diretivas do Tailwind (regra do CSS para @import) */
-/* Outfit substitui APK Protocol; Unbounded substitui Artex SemiExtended (ver DESIGN.md) */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&family=Unbounded:wght@700;900&display=swap');
+/* Outfit substitui APK Protocol; Unbounded substitui Artex SemiExtended (ver DESIGN.md).
+   As fontes vêm junto do site (pacotes @fontsource, importados em main.jsx): funcionam no app sem internet. */
 
 @tailwind base;
 @tailwind components;

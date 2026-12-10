@@ -1,0 +1,59 @@
+# Gera o APK do app VAH Games (Android).
+# Como usar: aba Actions > "App Android (APK)" > Run workflow. Ao terminar, baixe o arquivo
+# "VAHGames-apk" na página da execução, descompacte e instale o .apk no celular.
+# Ao publicar uma tag "app-v*" (ex.: app-v1.0.0), o APK também vai para a página de Releases.
+name: App Android (APK)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'app-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - run: npm ci
+      - run: npm run build
+
+      # copia o site compilado e os plugins para o projeto Android
+      - run: npx cap sync android
+
+      - name: Compilar o APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Nomear o arquivo
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk VAHGames.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VAHGames-apk
+          path: VAHGames.apk
+          if-no-files-found: error
+
+      - name: Publicar na página de Releases
+        if: startsWith(github.ref, 'refs/tags/app-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: VAHGames.apk
+          generate_release_notes: true
