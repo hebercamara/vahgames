@@ -107,3 +107,19 @@ Sempre que um jogo novo ganhar ranking, cole e publique as regras de novo: o dep
 o site (Hosting), não as regras do banco.
 
 O rascunho das salas online da Fazenda está em [`docs/salas-online.md`](docs/salas-online.md).
+
+
+## App Android (APK)
+
+O mesmo código vira um app Android com o [Capacitor](https://capacitorjs.com). No app a interface é a do celular
+(`src/app`: abas Início, Jogos, Em grupo, Ranking e Mais; favoritos e recentes guardados no aparelho); no site continua
+a Home de sempre. O modo app liga sozinho dentro do APK, no site instalado como app (PWA) ou com `?app=1` na URL.
+
+- **Gerar o APK:** no GitHub, aba *Actions* > *App Android (APK)* > *Run workflow*. Ao terminar, baixe o arquivo
+  `VAHGames-apk` da execução, descompacte e instale o `.apk` no celular (é preciso permitir "instalar apps desconhecidos").
+  Publicando uma tag `app-v*` (ex.: `app-v1.0.0`) o APK também aparece em *Releases*.
+- **Atualizar o app depois de mudar o site:** `npm run app:sync` copia o site compilado para `android/`.
+- **Ícone e tela de abertura:** imagens-base em `assets/`; `npm run app:icons` gera todos os tamanhos.
+- O APK é de depuração (assinado com a chave de teste), bom para instalar e testar. Para a Play Store é preciso um
+  arquivo de assinatura próprio (`.aab` assinado) e uma conta de desenvolvedor.
+- Para abrir no Android Studio: `npx cap open android` (precisa do JDK 21).

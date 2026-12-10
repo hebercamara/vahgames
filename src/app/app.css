@@ -1,0 +1,7 @@
+/* Interface do app (modo celular): áreas seguras, rolagem e barra de abas */
+.vah-app { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+.vah-app-content { padding-top: env(safe-area-inset-top); padding-bottom: calc(64px + env(safe-area-inset-bottom) + 16px); }
+.vah-tabbar { padding-bottom: env(safe-area-inset-bottom); }
+.vah-app button, .vah-app a { touch-action: manipulation; }
+.vah-app img { -webkit-user-drag: none; user-select: none; }
+.vah-snap { scroll-snap-type: x mandatory; scroll-padding: 0 16px; }

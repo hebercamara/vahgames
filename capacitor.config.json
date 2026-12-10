@@ -1,0 +1,24 @@
+{
+  "appId": "br.com.vahgames.app",
+  "appName": "VAH Games",
+  "webDir": "dist",
+  "backgroundColor": "#0C0D14",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": false,
+      "backgroundColor": "#0C0D14",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}
